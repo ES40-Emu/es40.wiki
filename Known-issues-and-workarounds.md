@@ -13,4 +13,5 @@ To resolve, relevant commands are:
 "ethtool -K eth0 gro off" or for NetworkManager "nmcli con mod eth0 ethtool.feature-gro off", with other variants of feature-gro for nmcli being available for configuration as well depending on hardware support.
 
 Until ES40 is advanced to re-fragment packets coming in when using pcap interfaces, this will resolve the issue. When TAP support is implemented, this will not be an issue.
+
 -----
