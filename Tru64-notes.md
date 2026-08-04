@@ -3,23 +3,29 @@ Eventually, Make-4.4.1 can be cajoled into building.
 
 Current package versions on my dev environment:
 
-make-4.4.1  
-gcc-4.7.4  
-readline-8.3  
-bash-3.2.57  
-automake-1.18  
-autoconf-2.73  
-bzip2-latest  
-gettext-1.0  
-tar-1.26  
-texinfo-4.0  
-gawk-3.0.1  
-autogen-5.18.7  
-libiconv-1.8  
+make-4.4.1 (latest as of Aug 4th, 2026)  
+gcc-4.7.4 (last Tru64 supporting version natively)  
+readline-8.3 (latest as of Aug 4th, 2026)  
+bash-3.2.57 (haven't gotten newer versions to build nicely yet)  
+automake-1.18 (latest as of Aug 4th, 2026)  
+autoconf-2.73 (latest as of Aug 4th, 2026)  
+bzip2-latest (latest as of Aug 4th, 2026)  
+gettext-1.0 (not yet building)  
+tar-1.26 (from below linked instructions)  
+texinfo-4.0 (randomly chosen for higher chance of success given age)  
+gawk-3.0.1 (from below linked instructions)  
+autogen-5.18.7 (not yet building)  
+libiconv-1.8 (from below linked instructions)  
+
+Time of writing = 8/4/26
 
 I've been building everything with --prefix=/usr/local and /usr/local in my path, as well as a few other odds and ends such as my profile....  
 
 Assume all things built with gmake (/usr/local/make renamed to gmake) and gcc-4.7.4 after building up to gcc-4.7.4 following these instructions (though, not using any temporary folders or version specific things, I just extracted and ran with it since everything is going into /usr/local - obviously, all prefixes will be /usr/local if you do it that way instead of /opt/gcc44 etc for example) - https://www.zx.net.nz/vc/dunix/gcc.shtml
+
+I recall I had to build texinfo to make some parts work, so that was possibly built with the Compaq C compiler, I'll update when I go through a thorough rebuild attempt to rectify/conslidate instructions.
+
+As I've progressed, you can see from package versions above, that I've ended up upgrading/replacing versions originally built under the Compaq C compiler for the GCC bootstrap to newer ones, so I'm unsure if those can be built to those versions. Best to bootstrap with those instructions/versions.  
 
 Profile entry as follows:  
 
