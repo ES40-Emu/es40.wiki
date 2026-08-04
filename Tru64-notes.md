@@ -15,7 +15,7 @@ tar-1.26 (from below linked instructions)
 texinfo-4.0 (randomly chosen for higher chance of success given age)  
 gawk-3.0.1 (from below linked instructions)  
 autogen-5.18.7 (not yet building)  
-libiconv-1.8 (from below linked instructions)  
+libiconv-1.19 (latest as of Aug 4th, 2026)  
 
 Time of writing = 8/4/26
 
