@@ -50,8 +50,8 @@ strtoll compile error, fix with (in src/config.h)
 
 wherever #undef HAVE_STRTOLL is, comment it out (or whatever STRTOLL stuff is there) and do this:
 
-#define have_STRTOLL 1
-#define strtoll strtol
+#define have_STRTOLL 1  
+#define strtoll strtol  
 
 And make will compile
 -------
