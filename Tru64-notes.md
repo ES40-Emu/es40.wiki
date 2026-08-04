@@ -14,6 +14,8 @@ gettext-1.0
 tar-1.26  
 texinfo-4.0  
 gawk-3.0.1  
+autogen-5.18.7  
+libiconv-1.8  
 
 I've been building everything with --prefix=/usr/local and /usr/local in my path, as well as a few other odds and ends such as my profile....  
 
