@@ -66,7 +66,7 @@ And make will compile
 -------
 libiconv / iconv 1.19 notes:
 
-./configure --disable-nls --disable-threads --prefix=/usr/local
+env CPPFLAGS="-D_REENTRANT" ./configure --disable-nls --disable-threads --prefix=/usr/local
 
 This requires a source edit as getprogname.c will bail with #error "getprogname module not ported to this OS"
 
