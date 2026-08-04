@@ -54,3 +54,39 @@ wherever #undef HAVE_STRTOLL is, comment it out (or whatever STRTOLL stuff is th
 #define strtoll strtol
 
 And make will compile
+-------
+libiconv / iconv 1.19 notes:
+
+./configure --disable-nls --prefix=/usr/local
+
+This requires a source edit as getprogname.c will bail with #error "getprogname module not ported to this OS"
+
+Where this is in srclib/getprogname.c:
+```
+  return "?";
+# else
+#  error "getprogname module not ported to this OS"
+# endif
+```
+modify to:
+```
+  return "?";
+# elif defined __osf__
+  extern const char *program_name;
+  return program_name ? last_component (program_name) : "?";
+# else
+#  error "getprogname module not ported to this OS"
+# endif
+```
+
+Also, another edit in pthread-once.c:
+```
+```
+modify to:
+```
+```
+
+
+This is due to Gnulib upstream removal of Tru64 support. 
+
+------
