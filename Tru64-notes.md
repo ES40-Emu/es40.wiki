@@ -3,8 +3,8 @@ Eventually, Make-4.4.1 can be cajoled into building.
 
 Current package versions on my dev environment:
 
-make-4.4.1
-gcc-4.7.4
+make-4.4.1  
+gcc-4.7.4  
 
 -------
 
