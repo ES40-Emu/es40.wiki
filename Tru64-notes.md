@@ -58,7 +58,7 @@ strtoll compile error, fix with (in src/config.h)
 
 wherever #undef HAVE_STRTOLL is, comment it out (or whatever STRTOLL stuff is there) and do this:
 
-#define have_STRTOLL 1  
+#define HAVE_STRTOLL 1  
 #define strtoll strtol  
 
 And make will compile
@@ -66,7 +66,7 @@ And make will compile
 -------
 libiconv / iconv 1.19 notes:
 
-./configure --disable-nls --prefix=/usr/local
+./configure --disable-nls --disable-threads --prefix=/usr/local
 
 This requires a source edit as getprogname.c will bail with #error "getprogname module not ported to this OS"
 
@@ -88,14 +88,8 @@ modify to:
 # endif
 ```
 
-Also, another edit in pthread-once.c:
-```
-```
-modify to:
-```
-```
+This is due to Gnulib upstream removal of Tru64 support, same reason as the requirement for --disable-threads (default behavior gnulib when it had Tru64 support)
 
-
-This is due to Gnulib upstream removal of Tru64 support. 
+Theoretically, after we have gettext installed/working, we can rebuild without --disable-nls to have everything fully working except threads. 
 
 ------
