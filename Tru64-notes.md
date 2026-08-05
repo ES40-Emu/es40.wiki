@@ -10,7 +10,7 @@ bash-3.2.57 (haven't gotten newer versions to build nicely yet)
 automake-1.18 (latest as of Aug 4th, 2026)  
 autoconf-2.73 (latest as of Aug 4th, 2026)  
 bzip2-latest (latest as of Aug 4th, 2026)  
-gettext-1.0 (not yet building)  
+gettext-1.0 (latest as of Aug 4th, 2026)  
 tar-1.26 (from below linked instructions)  
 texinfo-4.0 (randomly chosen for higher chance of success given age)  
 gawk-3.0.1 (from below linked instructions)  
@@ -97,3 +97,12 @@ gettext-1.0 notes:
 
 env MAKE="gmake" ./configure --prefix=/usr/local
 
+Edit gettext-runtime/intl/gnulib-lib/wctype.in.h from
+```
+if @HAVE_WINT_T@
+```
+to:
+```
+#if @HAVE_WINT_T@ && !(defined __osf__ || defined __osf)
+```
+-------
