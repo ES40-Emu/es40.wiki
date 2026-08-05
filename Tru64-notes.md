@@ -97,12 +97,20 @@ gettext-1.0 notes:
 ```
 env MAKE="gmake" CPPFLAGS="-D_REENTRANT" ./configure --enable-threads=posix --prefix=/usr/local
 ```
-wctype.in.h - many copies - has a problem. Here's the fix:
+wctype.in.h - many copies - has two problems. Here's the fixes:
 ```
 find . -name wctype.in.h -print |
 while read f
 do
     sed 's/^#if @HAVE_WINT_T@$/#if @HAVE_WINT_T@ \&\& !(defined __osf__ || defined __osf)/' "$f" > "$f.new" && mv "$f.new" "$f"
+done
+```
+and
+```
+find . -name wctype.in.h -print | while IFS= read -r f
+do
+    sed 's/^#   define iswctype rpl_iswctype$/#   define iswctype(wc, desc) rpl_iswctype (wc, desc)/' "$f" > "$f.new" || exit 1
+    mv "$f.new" "$f" || exit 1
 done
 ```
 
