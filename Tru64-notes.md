@@ -97,7 +97,7 @@ gettext-1.0 notes:
 ```
 env MAKE="gmake" CPPFLAGS="-D_REENTRANT" ./configure --enable-threads=posix --prefix=/usr/local
 ```
-Edit gettext-runtime/intl/gnulib-lib/wctype.in.h from
+Edit gettext-runtime/intl/gnulib-lib/wctype.in.h and gettext-runtime/gnulib-lib/wctype.in.h from
 ```
 if @HAVE_WINT_T@
 ```
