@@ -97,13 +97,13 @@ gettext-1.0 notes:
 ```
 env MAKE="gmake" CPPFLAGS="-D_REENTRANT" ./configure --enable-threads=posix --prefix=/usr/local
 ```
-Edit gettext-runtime/intl/gnulib-lib/wctype.in.h and gettext-runtime/gnulib-lib/wctype.in.h from
+wctype.in.h - many copies - has a problem. Here's the fix:
 ```
-if @HAVE_WINT_T@
-```
-to:
-```
-#if @HAVE_WINT_T@ && !(defined __osf__ || defined __osf)
+find . -name wctype.in.h -print |
+while read f
+do
+    sed 's/^#if @HAVE_WINT_T@$/#if @HAVE_WINT_T@ \&\& !(defined __osf__ || defined __osf)/' "$f" > "$f.new" && mv "$f.new" "$f"
+done
 ```
 
 This also requires the same edit as before, in gettext-runtime/gnulib-lib/getprogname.c:
