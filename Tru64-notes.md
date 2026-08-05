@@ -105,4 +105,22 @@ to:
 ```
 #if @HAVE_WINT_T@ && !(defined __osf__ || defined __osf)
 ```
+
+This also requires the same edit as before, in gettext-runtime/gnulib-lib/getprogname.c:
+```
+  return "?";
+# else
+#  error "getprogname module not ported to this OS"
+# endif
+```
+modify to:
+```
+  return "?";
+# elif defined __osf__
+  extern const char *program_name;
+  return program_name ? last_component (program_name) : "?";
+# else
+#  error "getprogname module not ported to this OS"
+# endif
+```
 -------
