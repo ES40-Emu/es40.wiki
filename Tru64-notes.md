@@ -18,8 +18,6 @@ autogen-5.18.7 (not yet building)
 libiconv-1.19 (latest as of Aug 4th, 2026)  
 glib-2.56.4 (work in progress)  
 
-Time of writing = 8/4/26
-
 I've been building everything with --prefix=/usr/local and /usr/local in my path, as well as a few other odds and ends such as my profile....  
 
 Assume all things built with gmake (/usr/local/make renamed to gmake) and gcc-4.7.4 after building up to gcc-4.7.4 following these instructions (though, not using any temporary folders or version specific things, I just extracted and ran with it since everything is going into /usr/local - obviously, all prefixes will be /usr/local if you do it that way instead of /opt/gcc44 etc for example) - https://www.zx.net.nz/vc/dunix/gcc.shtml
