@@ -114,7 +114,7 @@ do
 done
 ```
 
-getprogname.c also requires the same edit as before, in gettext-runtime/gnulib-lib/getprogname.c and libtextstyle/lib/getprogname.c:
+getprogname.c also requires the same edit as before, in gettext-runtime/gnulib-lib/getprogname.c, gettext-tools/gnulib-lib/getprogname.c and libtextstyle/lib/getprogname.c:
 ```
   return "?";
 # else
