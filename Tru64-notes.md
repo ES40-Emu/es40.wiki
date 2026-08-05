@@ -64,9 +64,9 @@ And make will compile
 
 -------
 libiconv / iconv 1.19 notes:
-
+```
 env CPPFLAGS="-D_REENTRANT" ./configure --disable-nls --disable-threads --prefix=/usr/local
-
+```
 This requires a source edit as getprogname.c will bail with #error "getprogname module not ported to this OS"
 
 Where this is in srclib/getprogname.c:
@@ -94,9 +94,9 @@ Theoretically, after we have gettext installed/working, we can rebuild without -
 ------
 
 gettext-1.0 notes:
-
-env MAKE="gmake" ./configure --prefix=/usr/local
-
+```
+env MAKE="gmake" CPPFLAGS="-D_REENTRANT" ./configure --enable-threads=posix --prefix=/usr/local
+```
 Edit gettext-runtime/intl/gnulib-lib/wctype.in.h from
 ```
 if @HAVE_WINT_T@
