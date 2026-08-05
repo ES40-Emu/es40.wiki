@@ -93,3 +93,8 @@ This is due to Gnulib upstream removal of Tru64 support, same reason as the requ
 Theoretically, after we have gettext installed/working, we can rebuild without --disable-nls to have everything fully working except threads. 
 
 ------
+
+gettext-1.0 notes:
+
+env MAKE="gmake" ./configure --prefix=/usr/local
+
