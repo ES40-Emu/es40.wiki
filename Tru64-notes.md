@@ -95,7 +95,7 @@ Theoretically, after we have gettext installed/working, we can rebuild without -
 
 gettext-1.0 notes:
 ```
-env MAKE="gmake" CPPFLAGS="-D_REENTRANT" ./configure --enable-threads=posix --prefix=/usr/local
+env MAKE="gmake" BIN_SH=xpg4 CONFIG_SHELL=/usr/bin/posix/sh CPPFLAGS="-D_REENTRANT" ./configure --enable-threads=posix --prefix=/usr/local
 ```
 wctype.in.h - many copies - has two problems. Here's the fixes:
 ```
