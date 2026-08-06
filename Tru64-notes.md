@@ -135,4 +135,18 @@ modify to:
 #  error "getprogname module not ported to this OS"
 # endif
 ```
+
+In gettext-tools/tree-sitter-0.23.2/lib/src/lib.c replace the first POSIX_C_SOURCE line with  
+```
+#if defined(__osf__) || defined(__osf)
+# define _OSF_SOURCE 1
+#endif
+#define _POSIX_C_SOURCE 200112L
+
+#include <inttypes.h>
+#ifndef PRId32
+# define PRId32 "d"
+#endif
+```
+
 -------
