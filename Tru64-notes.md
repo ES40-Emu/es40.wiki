@@ -98,7 +98,7 @@ gettext-1.0 notes:
 env MAKE="gmake" BIN_SH=xpg4 CONFIG_SHELL=/usr/bin/posix/sh CPPFLAGS="-D_REENTRANT" ./configure --enable-threads=posix --prefix=/usr/local
 ```
 
-You may need this: `ulimit -S -d 1048576`
+You may need this: `ulimit -S -d 1048576` if sed core dumps on you at some point. 
 
 
 wctype.in.h - many copies - has two problems. Here's the fixes:
