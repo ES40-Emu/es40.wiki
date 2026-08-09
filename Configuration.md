@@ -3,6 +3,107 @@ Documentation to come.
 Configuration file/parameter reference:
 
 ```
+/*
+ * ES40 emulator.
+ * Copyright (C) 2007-2008 by the ES40 Emulator Project
+ *
+ * Website: http://sourceforge.net/projects/es40
+ * E-mail : camiel@camicom.com
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or (at your option) any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ * 
+ * Although this is not required, the author would appreciate being notified of, 
+ * and receiving any modifications you may make to the source code that might serve
+ * the general public.
+ */
+
+/**
+ * \file
+ * Sample configuration file.
+ *
+ * $Id$
+ *
+ * X-1.22           Camiel Vanderhoeven                             05-MAR-2008
+ *      Multi-threading version.
+ *
+ * X-1.21           Camiel Vanderhoeven                             02-MAR-2008
+ *      Natural way to specify large numeric values ("10M").
+ *
+ * X-1.20           Camiel Vanderhoeven                             16-FEB-2008
+ *      Added Symbios 53C810 controller.
+ *
+ * X-1.19         	Camiel Vanderhoeven                             13-FEB-2008
+ *      Put SCSI controller on a different PCI ID, and clarified PCI
+ *      configuration rules. Thanks to Eduardo Marcelo Serrat.
+ *
+ * X-1.18         	Camiel Vanderhoeven                             25-JAN-2008
+ *      Added autocreate_size option for disk-images.
+ *
+ * X-1.17         	Camiel Vanderhoeven                             25-JAN-2008
+ *      Added option to disable the icache.
+ *
+ * X-1.16         	Camiel Vanderhoeven                             23-JAN-2008
+ *      Added comments for win32 and X11 gui's.
+ *
+ * X-1.15         	Camiel Vanderhoeven                             05-JAN-2008
+ *      Added device as a disk.
+ *
+ * X-1.14         	David Hittner                                   04-JAN-2008
+ *      Replaced decnet variable with mac variable.
+ *
+ * X-1.13         	Camiel Vanderhoeven                             12-DEC-2007
+ *      Changed the way disks work.
+ *
+ * X-1.12         	Camiel Vanderhoeven                             10-DEC-2007
+ *      Added vga_console parameter.
+ *
+ * X-1.11         	Camiel Vanderhoeven                             10-DEC-2007
+ *      New structure for configuration file.
+ *
+ * X-1.10         	Camiel Vanderhoeven                             10-DEC-2007
+ *      Unintended version # increase.
+ *
+ * X-1.9         	Brian Wheeler                                   22-NOV-2007
+ *      Added nic0.disabled configuration option.
+ *
+ * X-1.8		Camiel Vanderhoeven				17-NOV-2007
+ *	Clarified nic0.adapter syntax.
+ *
+ * X-1.7		Camiel Vanderhoeven				17-NOV-2007
+ *	Added configuration lines for the network interface.
+ *
+ * X-1.6		Camiel Vanderhoeven				16-APR-2007
+ *	Added configuration lines to start PuTTy for each serial port.
+ *
+ * X-1.5		Camiel Vanderhoeven				10-APR-2007
+ *   a)	Added rom.decompressed variable.
+ *   b)	Fixed some of the documentation mistakes.	
+ *
+ * X-1.4		Camiel Vanderhoeven				1-APR-2007
+ *	Documented, and added old changelog comments.
+ *
+ * X-1.3		Brian wheeler					7-FEB-2007
+ *	Added memory.bits variable.
+ *
+ * X-1.2		Brian Wheeler					3-FEB-2007
+ *	Added serial.base variable.
+ *
+ * X-1.1		Brian Wheeler					3-FEB-2007
+ *	Created this file.
+ **/
+
 // Specifying values
 //
 // Numeric values can be specified as a number ("500"), as a number with a
@@ -90,11 +191,39 @@ gui = sdl
 
   // VARIABLE: video.scale_change_enable
   //
-  // Allow changing the window scale factor at runtime with Ctrl+PageUp
-  // (larger) and Ctrl+PageDown (smaller). The default is false.
-  // (Ctrl+Alt+Home always resets the window size, with or without this.)
+  // Allow changing the window scale factor at runtime with the configured
+  // hotkey.scale_up and hotkey.scale_down bindings. The default is false.
+  // hotkey.reset_window works with or without this setting.
 
   //video.scale_change_enable = true;
+
+  // VARIABLES: hotkey.*
+  //
+  // Host key combinations used for SDL GUI actions. Values are quoted,
+  // case-insensitive combinations such as "Ctrl+F11" or "GUI+Shift+M".
+  // Modifiers, if any, precede exactly one non-modifier key. Supported
+  // modifiers are Ctrl, Alt, Shift and GUI; Control, Option, Command, Cmd,
+  // Super, Win, Windows and Meta are accepted aliases. The key name uses SDL's
+  // names, including F1-F24, PageUp, PageDown, Home, End, Insert, Delete,
+  // Escape, letters and digits. PgUp, PgDn, Esc, Del and Ins are also accepted.
+  // Only the listed modifiers may be held.
+  // Set a binding to "none" to disable that keyboard binding. Invalid or
+  // duplicate bindings are reported and the affected actions are disabled.
+  //
+  // mouse_capture toggles mouse capture; media opens or closes the removable
+  // media selector; ctrl_alt_delete sends Ctrl+Alt+Delete to the guest;
+  // reset_window restores the guest-driven window size; scale_up and
+  // scale_down adjust the runtime window scale.
+  //
+  // Omitted values use the defaults shown below. The scale bindings take
+  // effect only when video.scale_change_enable is true.
+
+  //hotkey.mouse_capture   = "Ctrl+F10";
+  //hotkey.media           = "Ctrl+F11";
+  //hotkey.ctrl_alt_delete = "Ctrl+Alt+End";
+  //hotkey.reset_window    = "Ctrl+Alt+Home";
+  //hotkey.scale_up        = "Ctrl+PageUp";
+  //hotkey.scale_down      = "Ctrl+PageDown";
 }
 
 sys0 = tsunami 
@@ -131,6 +260,10 @@ sys0 = tsunami
 // 29 = 512 MB
 // 30 = 1GB
 // 31 = 2GB
+// 32 = 4GB
+// 33 = 8GB
+// 34 = 16GB
+// 35 = 32GB (platform maximum)
 //
   memory.bits = 30;
 
@@ -170,6 +303,14 @@ sys0 = tsunami
 // time and continue normally.
 //
 //arc_year_compat = true;
+
+// VARIABLE: exit_on_pal_halt
+//
+// Usually when then operating system shuts down, it would transfer control
+// to the PAL console code. Enabling this option will exit the emulator
+// instead.
+//
+// exit_on_pal_halt = false;
 
   cpu0 = ev68cb
   {
@@ -220,6 +361,9 @@ sys0 = tsunami
     // below. (serial_num and rev_num are accepted as aliases.)
     //
     // file: create a disk using a file on the host filesystem as a disk image
+    // CD-ROM devices are not created automatically; define one under whichever
+    // IDE or SCSI controller should host it. It may omit file to start empty,
+    // for example: disk1.0 = file { cdrom = true; }
 
     disk0.0 = file
     {
@@ -317,13 +461,59 @@ sys0 = tsunami
     }
   }
 
+  // LSI 53C1020 Fusion-MPT SCSI controller
+  //
+  // The flash value optionally names a persistent raw 512 KiB card image.
+  // If the file does not exist, ES40 creates it when possible. Omitting flash
+  // leaves the card volatile, so runtime BIOS and IOC firmware changes do
+  // not survive an emulator restart. Use a different backing file for every
+  // emulated controller.
+  //
+  // The rom and firmware values are optional first-use seeds. They initialize
+  // a new card image but are not reapplied when an existing flash image loads.
+  // Missing or invalid seeds do not prevent the behavioral IOC from starting.
+  // Use mptps.rom and it_1030.fw from a compatible LSI firmware package; do
+  // not use the 53C1020A/1030T firmware with this controller model. The
+  // supplied image's 1030-B0 header does not change the emulated 1020 identity.
+  // The 53C1020 is not a native Alpha boot controller. SRM may identify it as
+  // pka, but has no Fusion-MPT boot driver. AlphaBIOS can execute the optional,
+  // unmodified x86 mptps.rom; when it installs successfully, attached disks
+  // appear through the SCSIBIOS interface. Firmware-level discovery has been
+  // verified, but booting an operating system from such a disk has not. Without
+  // the option ROM, or under SRM, disks require guest OS Fusion-MPT support.
+
+  //pci1.1 = lsi53c1020
+  //{
+  //  flash = "rom\lsi53c1020.flash";
+  //  rom = "rom\mptps.rom";
+  //  firmware = "rom\it_1030.fw";
+  //}
+
   pci0.4 = dec21143 {
 
+    // VARIABLE: type
+    //
+    // Selects how this NIC talks to the host network:
+    //   "pcap"  (the default) - capture/inject packets on an existing host
+    //           adapter via libpcap/npcap. Works on Windows and any Unix
+    //           with libpcap.
+    //   "tap"   - use a TAP virtual network device. Only available on
+    //           Linux, FreeBSD and NetBSD. Plays more nicely with host
+    //           firewalling/bridging than pcap's promiscuous capture.
+    //   "vmnet" macOS only: Use the macOS vmnet framework which uses a
+    //           host's network interface as a bridge to effectively place
+    //           the Alpha system on the same subnet as the host.
+    //
+    //type = "pcap";
+    //type = "tap";
+    //type = "vmnet";
+    
     // VARIABLE: adapter
     //
-    // Defines the host computer's adapter to use for the emulated NIC. If you're unsure
-    // of this, start the emulator without this variable set, and you will be presented
-    // with a list of adapters to choose from. You can enter the name indicated on this 
+    // type = "pcap": defines the host computer's adapter to use for the
+    // emulated NIC. If you're unsure of this, start the emulator without
+    // this variable set, and you will be presented with a list of
+    // adapters to choose from. You can enter the name indicated on this
     // line.
     //
     // Windows syntax:
@@ -333,6 +523,20 @@ sys0 = tsunami
     //adapter = "eth0"
     
     //adapter = "\Device\NPF_{F266CDC2-6BA2-43D8-8B00-1C468F737ED7}";
+
+    // type = "tap": the name of the TAP device to use. On Linux this is
+    // the TAP interface name, which can be created with
+    // `ip tuntap add mode tap <name>; ip link set dev <name> up` and
+    // possibly added to a bridge with `ip link set dev <name> master <bridge>`.
+    // On FreeBSD/NetBSD this references the TAP device node, eg. /dev/tap0,
+    // to be created eg. with `ifconfig tap0 create; ifconfig tap0 up` and
+    // add it with `brconfig bridge0 add tap0 up`.
+    //
+    //adapter = "tap0";
+
+    // type = "vmnet": the name of the host's network interface to use as the bridge
+    //
+    //adapter = "en0";
 
     // VARIABLE: mac
     //
@@ -353,6 +557,17 @@ sys0 = tsunami
 
     //queue = 1024;
 
+    // VARIABLE: drop_privileges
+    //
+    // For vmnet interfaces, controls whether privileges are dropped after the
+    // interface is initialized. (ES40 starts with privileges enabled but
+    // doesn't need privileges once the network interfaces are initialized.)
+    // If you configure multiple network interfaces with vmnet, set this
+    // variable to false on all but the interface in the highest PCI slot.
+    // The default is true.
+    
+    // drop_privileges = true;
+    
     // VARIABLE: crc
     //
     // Calculate a real ethernet CRC (FCS) for frames delivered to the
@@ -430,8 +645,10 @@ sys0 = tsunami
 
 // Floppy controller
 //
-// A floppy controller with up to 2 drives (disk0.0 and disk0.1), using the
-// same disk types (file, device, ramdisk) as the other disk controllers.
+// The ES40's floppy controller and 3.5-inch 1.44 MB drive A are created
+// automatically.  Without this block, drive A starts with no media.  Use the
+// block below to insert an image at startup.  An optional drive B is disk0.1.
+// Configure drive B as `disk0.1 = file {}` to install it with no media.
 
 //fdc0 = floppy
 //{
